@@ -72,7 +72,7 @@ func TestLoadNamedCodeBlocks(t *testing.T) {
 			name:    "description containing spaces",
 			content: "```bash {\"name\": \"s\", \"description\": \"a b  c\"}\necho\n```\n",
 			want: []NamedCodeBlock{
-				{Attributes: NamedCodeBlockAttribute{Name: "s", Description: "a b c"}, Content: "echo\n", Language: "bash"},
+				{Attributes: NamedCodeBlockAttribute{Name: "s", Description: "a b  c"}, Content: "echo\n", Language: "bash"},
 			},
 		},
 		{

@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"runblock/pkg/logger"
 	"sort"
-	"strings"
 
 	"regexp"
 
@@ -63,10 +62,10 @@ func LoadNamedCodeBlocks(markdownContent []byte) ([]NamedCodeBlock, error) {
 			}
 
 			// Extract the attributes
-			firstLine := strings.Fields(string(fencedCodeBlock.Info.Value(markdownContent)))
+			info := string(fencedCodeBlock.Info.Value(markdownContent))
 			// Use a regular expression to extract the JSON part of the attributes
 			re := regexp.MustCompile(`\{.*\}`)
-			attributes := re.FindString(strings.Join(firstLine[1:], " "))
+			attributes := re.FindString(info)
 
 			// Skip if no attributes
 			if attributes == "" {

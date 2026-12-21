@@ -1,6 +1,6 @@
 module runblock
 
-go 1.21.0
+go 1.27
 
 require (
 	github.com/charmbracelet/huh v0.6.1-0.20250109160224-6c6b31916f8e
